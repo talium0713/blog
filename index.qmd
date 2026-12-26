@@ -1,5 +1,5 @@
 ---
-pagetitle: "생각 복기"
+pagetitle: "불완전한 생각 복기"
 listing:
   id: archive
   template: _design/home.ejs
@@ -11,7 +11,7 @@ listing:
 
 ```{=html}
 <header class="hero">
-<h1>생각 복기</h1>
+<h1>불완전한<br>생각 복기</h1>
 <div class="flow" data-flow="home"></div>
 </header>
 ```

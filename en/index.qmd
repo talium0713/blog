@@ -1,5 +1,5 @@
 ---
-pagetitle: "Second Thoughts"
+pagetitle: "Revisiting Incomplete Thoughts"
 description: "Taehyun Cho's blog on AI, math and philosophy"
 lang: en
 listing:
@@ -16,7 +16,7 @@ listing:
 
 ```{=html}
 <header class="hero">
-<h1>Second Thoughts</h1>
+<h1>Revisiting<br>Incomplete Thoughts</h1>
 <div class="flow" data-flow="home"></div>
 </header>
 ```

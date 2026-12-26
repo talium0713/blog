@@ -1,4 +1,4 @@
-# 생각 복기
+# 불완전한 생각 복기
 
 https://talium0713.github.io/blog
 

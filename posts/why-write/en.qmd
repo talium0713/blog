@@ -1,5 +1,5 @@
 ---
-title: "Writing Down My Thoughts"
+title: "Writing Down Incomplete Thoughts"
 date: 2026-12-25
 date-format: "MMMM D, YYYY"
 categories: [Life]

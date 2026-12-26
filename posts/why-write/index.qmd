@@ -1,5 +1,5 @@
 ---
-title: "생각 적어두기"
+title: "불완전한 생각 적어두기"
 date: 2026-12-25
 categories: [일상]
 image: gather.jpg
