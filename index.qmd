@@ -12,9 +12,9 @@ listing:
 ---
 
 ```{=html}
-<header class="hero home-hero">
-<div class="hero-in"><h1>AI 연구에 대한<br><span class="hl">생각 아카이브</span></h1></div>
-<div class="rollout" data-size="auto"></div>
+<header class="hero">
+<h1>AI 연구에 대한<br>생각 아카이브</h1>
+<div class="flow" data-flow="home"></div>
 </header>
 ```
 

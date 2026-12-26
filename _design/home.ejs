@@ -1,25 +1,22 @@
 <%
 const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const zone = (i) => /^https?:/.test(i.path) ? "out" : (/(^|\/)pinned\//.test(i.path) || i.accent === true || i.accent === "true") ? "key" : "own";
-const cats = {}; items.forEach(i => (i.categories || []).forEach(c => (cats[c] = cats[c] || []).push(zone(i))));
-const dots = (zs) => zs.slice(0, 12).map(z => `<i class="dot ${z}"></i>`).join("");
-const names = Object.keys(cats).sort((a, b) => (b === "글") - (a === "글") || cats[b].length - cats[a].length);
 const isPin = (i) => /(^|\/)pinned\//.test(i.path);
+const zone = (i) => /^https?:/.test(i.path) ? "out" : (isPin(i) || i.accent === true || i.accent === "true") ? "key" : "own";
+const cats = {}; items.forEach(i => (i.categories || []).forEach(c => cats[c] = (cats[c] || 0) + 1));
+const names = Object.keys(cats).sort((a, b) => (b === "글") - (a === "글") || cats[b] - cats[a]);
 %>
 ```{=html}
 <div class="home">
-<% items.filter(isPin).forEach((i, n) => { %><a class="card" href="<%= i.path %>">
-<span class="card-top"><span class="card-tag"><i class="dot key"></i><%- n ? "이어서" : "처음 오셨다면 이 글부터" %></span><span><%= i.date %></span></span>
-<span class="card-body"><strong><%= esc(i.title) %></strong><span><%= esc(i.description) %></span></span>
+<% items.filter(isPin).forEach((i, n) => { %><a class="feature" href="<%= i.path %>">
+<span class="art" data-art="key" data-seed="<%= esc(i.title) %>"></span>
+<span class="copy"><% if (!n) { %><span class="tag">처음 오셨다면 이 글부터</span><% } %><strong><%= esc(i.title) %></strong><span class="desc"><%= esc(i.description) %></span><span class="when"><%= i.date %></span></span>
 </a>
-<% }) %><section class="recent">
-<div class="side"><h2><span class="hl">최근</span></h2>
-<div class="cats"><button type="button" class="on" data-cat=""><span>전체 <%- items.length %></span><span class="dots"><%= dots(items.map(zone)) %></span></button>
-<% names.forEach(c => { %><button type="button" data-cat="<%= esc(c) %>"><span><%= esc(c) %> <%- cats[c].length %></span><span class="dots"><%= dots(cats[c]) %></span></button>
-<% }) %></div></div>
-<div class="line"><ol class="items">
-<% items.forEach(i => { %><li class="item <%- zone(i) %>"<% if (isPin(i)) { %> data-pin hidden<% } %> data-cats="<%= esc((i.categories || []).join("|")) %>"><a href="<%= i.path %>"<% if (zone(i) === "out") { %> target="_blank" rel="noopener"<% } %>><span class="when"><%= i.date %><% if (i.categories) { %> &nbsp;<%= esc(i.categories.join(", ")) %><% } %></span><strong><%= esc(i.title) %></strong><span class="desc"><%= esc(i.description) %></span></a></li>
-<% }) %></ol><button type="button" class="more" hidden>더 보기</button></div>
+<% }) %><section>
+<div class="bar"><h2>최근</h2>
+<div class="cats"><button type="button" class="on" data-cat="">전체 <span><%= items.length %></span></button><% names.forEach(c => { %><button type="button" data-cat="<%= esc(c) %>"><%= esc(c) %> <span><%= cats[c] %></span></button><% }) %></div></div>
+<ol class="items">
+<% items.forEach(i => { %><li class="item <%= zone(i) %>"<% if (isPin(i)) { %> data-pin hidden<% } %> data-cats="<%= esc((i.categories || []).join("|")) %>"><a href="<%= i.path %>"<% if (zone(i) === "out") { %> target="_blank" rel="noopener"<% } %>><span class="when"><b><%= esc((i.categories || []).join(", ")) %></b><span><%= i.date %></span></span><span class="copy"><strong><%= esc(i.title) %></strong><span class="desc"><%= esc(i.description) %></span></span><span class="art" data-art="<%= zone(i) %>" data-seed="<%= esc(i.title) %>"></span></a></li>
+<% }) %></ol><button type="button" class="more" hidden>더 보기</button>
 </section>
 </div>
 ```

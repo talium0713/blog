@@ -1,7 +1,6 @@
-<header id="title-block-header" class="hero post-hero">
-<div class="hero-in">
-<p class="post-meta"><span class="dot" data-self></span>$date$$if(categories)$<span class="post-cat">$for(categories)$$categories$$sep$, $endfor$</span>$endif$</p>
-<h1 class="title"><span class="hl">$title$</span></h1>
-</div>
-<div class="rollout" data-size="small"></div>
+<header id="title-block-header" class="post-head">
+<p class="meta"><span>$date$</span>$if(categories)$<span>$for(categories)$$categories$$sep$, $endfor$</span>$endif$</p>
+<h1 class="title">$title$</h1>
+$if(description)$<p class="lead">$description$</p>$endif$
 </header>
+<div class="flow panel" data-flow="post"></div>
