@@ -22,7 +22,9 @@ pin: true
 
 그래도 그 주제를 고민한 덕분에 강화학습을 만나게 되었다. 연구실에서 교수님께서 강화학습을 가르치고 계셨는데, 당시 박사과정 선배였던 [한승엽 박사님](https://seungyubhan.github.io)이 내가 하고 싶은 연구 이야기를 듣더니 강화학습을 해보는 게 어떻겠냐고 권해 주셨다. *강화학습? 그게 뭐지?* 그때 이 분야의 이름을 처음 들었다.
 
-그래서 [데이비드 실버의 강의](https://www.youtube.com/watch?v=2pWv7GOvuf0){.course title="RL Course by David Silver"}를 찾아 듣고, 리처드 서튼과 앤드루 바르토가 쓴 [*Reinforcement Learning: An Introduction*](http://incompleteideas.net/book/the-book-2nd.html){.book title="Reinforcement Learning: An Introduction (Sutton & Barto)"} 을 독학하면서 하나씩 알아 가기 시작했다. 공부를 하다 보니 목표도 조금 더 분명해졌다. 내가 가진 가치관이나 생각을 AI에 반영하는 연구를 하고 싶다면, 한 번에 큰 문제를 풀려고 하기보다 필요한 것부터 차근차근 공부하면서 내 분야를 만들어 가야겠다고 생각하게 되었다.
+그래서 [데이비드 실버의 강의](https://www.youtube.com/watch?v=2pWv7GOvuf0){.course title="RL Course by David Silver"}를 찾아 듣고, 리처드 서튼과 앤드루 바르토가 쓴 [*Reinforcement Learning: An Introduction*](http://incompleteideas.net/book/the-book-2nd.html){.book title="Reinforcement Learning: An Introduction (Sutton & Barto)"} 을 독학하면서 하나씩 알아 가기 시작했다. 구글 딥마인드에서 나온 [DQN](https://arxiv.org/abs/1312.5602){title="Playing Atari with Deep Reinforcement Learning (DQN)"}, [알파고](https://doi.org/10.1038/nature16961){title="Mastering the Game of Go with Deep Neural Networks and Tree Search (AlphaGo)"}, [알파제로](https://arxiv.org/abs/1712.01815){title="Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm (AlphaZero)"}, [뮤제로](https://arxiv.org/abs/1911.08265){title="Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)"} 논문도 찾아 읽었고, 더 심화된 내용은 [서게이 레빈](https://rail.eecs.berkeley.edu/deeprlcourse/){.course title="CS285: Deep Reinforcement Learning (Sergey Levine)"}과 [엠마 브런스킬](https://web.stanford.edu/class/cs234/){.course title="CS234: Reinforcement Learning (Emma Brunskill)"}의 강의를 들으면서 공부했다.
+
+이렇게 혼자 공부를 하다 보니 목표도 조금 더 분명해졌다. 내가 가진 가치관이나 생각을 AI에 반영하는 연구를 하고 싶다면, 한 번에 큰 문제를 풀려고 하기보다 필요한 것부터 차근차근 공부하면서 내 분야를 만들어 가야겠다고 생각하게 되었다.
 
 ## 연구 주제를 고민하고 있다면
 
