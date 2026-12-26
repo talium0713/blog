@@ -24,6 +24,8 @@ website:
 format:
   html:
     theme: [cosmo, theme.scss]
+    grid:
+      body-width: 720px
     html-math-method: katex
     toc: true
     toc-title: "목차"
