@@ -7,11 +7,11 @@ lang: en
 toc: false
 ---
 
+![](scatter.jpg){fig-alt="Fragments of thought drift from a seated figure in the dark and settle into lines on bright paper"}
+
 I tend to think about all sorts of things, and I like talking about them with people. During my PhD, though, I didn't have much time, and writing these thoughts down felt like a bit of a burden.
 
 Now I am in Toronto as a postdoc. I have more time to reflect and sort things out than I did in Korea, and the people I've met here seem to enjoy these conversations too, so I feel a little more confident about giving it a try. Toronto is also quieter than Korea, and I thought it would be nice to pick up a hobby.
-
-![](gather.gif){fig-alt="Tangled thoughts break into pieces, scatter, and gather into neat lines"}
 
 These days AI makes it easy to get a lot of things done, and sometimes I feel that my own thoughts are left scattered in pieces. So I want to write them down and work through them a little more deeply. I also notice that some of what I think now is different from what I thought before my PhD. If I write things down, it should be fun to compare them later.
 
