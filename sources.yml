@@ -6,3 +6,18 @@
 #   path: https://arxiv.org/abs/0000.00000
 #   kind: 논문
 #   date: 2027-01-01
+
+- title: "Welch Labs"
+  path: https://www.youtube.com/@WelchLabs
+  kind: 유튜브
+  date: 2026-12-25
+
+- title: "충코의 철학 Chungco"
+  path: https://www.youtube.com/@chungco_phil
+  kind: 유튜브
+  date: 2026-12-25
+
+- title: "희야기 | HeeChan"
+  path: https://www.youtube.com/@heesstory
+  kind: 유튜브
+  date: 2026-12-25
