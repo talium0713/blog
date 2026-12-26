@@ -1,0 +1,24 @@
+---
+title: "What Games Taught Me About Thinking"
+date: 2026-12-26
+date-format: "MMMM D, YYYY"
+categories: [Research]
+lang: en
+toc: false
+---
+
+When I was young, I often heard that games don't help you study. But looking back now, I think I learned quite a lot of the thinking I use in research from games.
+
+To win a game, you have to think about what the other person is thinking. In front of you is someone with the same goal as yours, and they are wondering the same things about you. So before deciding what to do, you start by asking what they know and what they are about to do.
+
+But while you are playing, you can't see everything, and you don't have much time to think. You have to pick out which information matters right now. You learn this more after the game than during it. When you go back over it, you see what you missed, and that changes what you look at first the next time.
+
+![Go all the way to the end, then return to the fork and try another path.](replay.gif){fig-alt="A signal travels along neurons to the end, returns to a fork, and takes another path"}
+
+Going back over a game also makes you look at the result and the decision separately. You can make a good decision and still lose, or win because you were lucky. Often you can't tell which it was from a single game. All you can do then is remember that you weren't sure, and try something different when a similar situation comes up.
+
+Games you play with others teach you something else. If you are going to keep playing with someone, giving up a little of your own gain can turn out better for both of you. After a while, you find yourself thinking about what you want and what they want side by side.
+
+Now that I've written it down, all of this is needed in research too. It was hard to learn at school, but games let me practice it naturally. Of course, it doesn't come just from playing a lot. I think you need some time afterwards to think it over once more. And it doesn't have to be games. If there is something you like, you can probably learn similar things from it.
+
+This was also where reinforcement learning felt a little different to me when I studied it. I'll pick up that story in the next post.
