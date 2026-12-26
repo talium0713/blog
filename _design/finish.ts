@@ -31,8 +31,8 @@ function home(page: string, en: boolean) {
       ? out.replace('class="feature"', 'class="feature has-pic"').replace(/(<a href="[^"]*"[^>]*>)/, (m) => m + pic)
       : out.replace('class="item ', 'class="item has-pic ').replace("</strong></a>", () => `</strong>${pic}</a>`);
   };
-  html = html.replace(/<li class="item (?:own|key)"[\s\S]*?<\/li>/g, (b) => fix(b, false));
-  html = html.replace(/<div class="feature">[\s\S]*?<\/div>/g, (b) => fix(b, true));
+  html = html.replace(/<li class="item (?:own|key)[^"]*"[\s\S]*?<\/li>/g, (b) => fix(b, false));
+  html = html.replace(/<div class="feature[^"]*">[\s\S]*?<\/div>/g, (b) => fix(b, true));
   Deno.writeTextFileSync(`${site}/${page}`, html);
 }
 home("index.html", false);
