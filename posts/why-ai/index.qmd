@@ -1,8 +1,10 @@
 ---
 title: "나는 왜 AI 연구를 시작하게 됐는가"
-description: "게임을 좋아하다가 강화학습을 연구하게 된 이야기"
 date: 2026-12-25
 categories: [글]
+pin: true
+aliases:
+  - /pinned/why-ai/
 toc: false
 ---
 

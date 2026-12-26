@@ -1,10 +1,9 @@
 ---
-pagetitle: "AI 연구에 대한 생각 아카이브"
+pagetitle: "AI, 수학, 철학 생각 아카이브"
 listing:
   id: archive
   template: _design/home.ejs
   contents:
-    - pinned
     - posts
     - links.yml
   sort: "date desc"
@@ -13,7 +12,7 @@ listing:
 
 ```{=html}
 <header class="hero">
-<h1>AI 연구에 대한<br>생각 아카이브</h1>
+<h1>AI, 수학, 철학<br>생각 아카이브</h1>
 <div class="flow" data-flow="home"></div>
 </header>
 ```

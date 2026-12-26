@@ -6,10 +6,8 @@
   path: https://www.youtube.com/watch?v=2pWv7GOvuf0
   date: 2026-12-25
   categories: [유튜브]
-  description: "강화학습을 처음 공부할 때 들었던 강의."
 
 - title: "Reinforcement Learning: An Introduction (Sutton & Barto)"
   path: http://incompleteideas.net/book/the-book-2nd.html
   date: 2026-12-25
   categories: [책]
-  description: "강화학습을 독학할 때 본 책. 이 페이지에서 PDF로 볼 수 있다."

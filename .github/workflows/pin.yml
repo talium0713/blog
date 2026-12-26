@@ -1,0 +1,43 @@
+name: Pin or unpin
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "pin: posts/why-ai 또는 unpin: https://..."
+        required: true
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: pin
+jobs:
+  pin:
+    # 저장소 주인이 연 이슈만 처리합니다. 다른 사람이 열면 아무 일도 하지 않습니다.
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, 'pin:') || startsWith(github.event.issue.title, 'unpin:')))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      REQUEST: ${{ github.event.issue.title || inputs.request }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Change the pin
+        run: |
+          python3 .github/scripts/pin.py "$REQUEST"
+          if git diff --quiet; then echo "이미 그 상태입니다."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Update pinned posts"
+          git push
+          gh workflow run publish.yml --ref main
+      - name: Close the issue
+        if: always() && env.ISSUE != ''
+        env:
+          RESULT: ${{ job.status }}
+        run: |
+          if [ "$RESULT" = success ]; then msg="반영했습니다. 1~2분 뒤 블로그에서 확인할 수 있습니다."; else msg="처리하지 못했습니다. Actions 기록을 확인해주세요."; fi
+          gh issue close "$ISSUE" --comment "$msg"
