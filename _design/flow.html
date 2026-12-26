@@ -1,7 +1,7 @@
 <footer class="foot"><span>Taehyun Cho</span><span><a href="https://talium0713.github.io">홈페이지</a><a href="https://github.com/talium0713">GitHub</a></span></footer>
 <script>
 /* 가는 실 하나가 일어날 수 있었던 일, 밝은 점 하나가 실제로 올린 글.
-   왼쪽 봉우리는 외부 자료, 오른쪽 봉우리는 직접 쓴 글, 자홍색 꼬리는 고정했거나 accent: true 인 글. */
+   세 갈래로 나뉘어 각각 분포로 쌓입니다. 왼쪽은 외부 자료, 가운데는 직접 쓴 글, 오른쪽 자홍색은 고정했거나 accent: true 인 글. */
 (async () => {
   const RGB = { out: "122,142,172", own: "18,104,214", key: "232,40,122" }, STEM = "22,52,98"; // 외부 자료, 직접 쓴 글, 고정글, 가닥이 시작되는 색
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -13,32 +13,34 @@
 
   function canvas(box, w, h) { const c = document.createElement("canvas"), r = Math.min(devicePixelRatio || 1, 2); c.width = w * r; c.height = h * r; c.style.cssText = `width:${w}px;height:${h}px`; const g = c.getContext("2d"); g.scale(r, r); box.appendChild(c); return g; }
 
-  /* 분포의 모양. x 와 폭은 0~1 */
-  const MAIN = { m: [0.255, 0.635], s: [0.052, 0.058], w: [1, 0.86], tail: [0.80, 0.085, 0.2], cut: 0.745 };
-  const dens = (D) => (x) => D.w[0] * G(x, D.m[0], D.s[0]) + D.w[1] * G(x, D.m[1], D.s[1]) + (D.tail ? D.tail[2] * G(x, D.tail[0], D.tail[1]) : 0);
-  const zoneOf = (D, x) => x < (D.m[0] + D.m[1]) / 2 ? "out" : x <= D.cut ? "own" : "key";
+  /* 세 갈래의 분포. m 가운데, s 폭, h 높이, n 가는 실의 비율 */
+  const PEAK = { out: { m: 0.245, s: 0.083, h: 1, n: 0.5 }, own: { m: 0.655, s: 0.057, h: 0.92, n: 0.32 }, key: { m: 0.898, s: 0.034, h: 0.62, n: 0.18 } }, PILE = 0.47, HUB = 0.33;
 
-  function scene(w, h, D, o) {
-    const f = dens(D), r = rng(o.seed), pile = h * o.pile, base = h - o.foot, c = w * o.cx, X = (x) => w / 2 + (x - 0.5) * Math.min(w, o.span || w);
-    const pick = (test, R = r) => { for (let k = 0; k < 4000; k++) { const x = R(), v = f(x); if (R() < v && (!test || test(x))) return { x, v }; } return { x: D.m[1], v: 1 }; };
-    const curve = (ex, ey, R) => { const L = ey - o.top, j = (R() - 0.5) * 0.16; return [c, o.top, c + (R() - 0.5) * w * 0.006, o.top + L * (0.5 + j), ex, o.top + L * (0.34 + j), ex, ey]; };
-    const th = []; for (let k = 0; k < o.n; k++) { const p = pick(), ex = X(p.x), ey = base - r() * p.v * pile; th.push({ z: D.mono || zoneOf(D, p.x), b: curve(ex, ey, r) }); }
-    return { w, h, f, pick, curve, X, base, pile, th, D };
+  /* 곡선 하나는 [시작점, 조절점, 조절점, 갈라지는 점, 조절점, 조절점, 끝점] */
+  function scene(w, h, o) {
+    const r = rng(o.seed), W = Math.min(w - o.side, 1000), base = h - o.foot, H = base - o.top, c = w / 2, X = (x) => c + (x - 0.5) * W;
+    const pick = (z, R = r) => { const k = PEAK[z]; for (;;) { const x = k.m + (R() * 2 - 1) * 2.7 * k.s, v = R(); if (v < k.h * G(x, k.m, k.s)) return [X(x), base - v * PILE * H]; } };
+    const curve = (z, ex, ey, R) => { const hx = X(PEAK[z].m) + (R() - 0.5) * 6, hy = o.top + H * HUB, l = ey - hy; return [c, o.top, c, o.top + H * 0.2, hx, o.top + H * 0.13, hx, hy, hx, hy + l * 0.46, ex, hy + l * 0.26, ex, ey]; };
+    const th = []; for (let k = 0; k < o.n; k++) { const u = r(), z = u < PEAK.out.n ? "out" : u < PEAK.out.n + PEAK.own.n ? "own" : "key", e = pick(z); th.push({ z, b: curve(z, e[0], e[1], r), more: [pick(z), pick(z), pick(z)] }); }
+    const floor = (g, a) => { g.strokeStyle = `rgba(${STEM},${0.28 * a})`; g.lineWidth = 1; g.beginPath(); g.moveTo(c - W / 2 * a, base + 1); g.lineTo(c + W / 2 * a, base + 1); g.stroke(); };
+    return { w, h, pick, curve, X, base, th, floor };
   }
-  const trace = (p, b) => { p.moveTo(b[0], b[1]); p.bezierCurveTo(b[2], b[3], b[4], b[5], b[6], b[7]); };
+  const trace = (p, b) => { p.moveTo(b[0], b[1]); for (let i = 2; i < b.length; i += 6) p.bezierCurveTo(b[i], b[i + 1], b[i + 2], b[i + 3], b[i + 4], b[i + 5]); };
+  const tail = (b) => [b[b.length - 2], b[b.length - 1]];
+  const dots = (d, q, o) => [tail(q.b), ...q.more].forEach(([x, y]) => { d.moveTo(x + o, y); d.arc(x, y, o, 0, 7); });
   function threads(g, S, t, o) {
     g.clearRect(0, 0, S.w, S.h); const L = S.h * 2.2, by = {};
-    S.th.forEach((q) => { const e = by[q.z] = by[q.z] || { p: new Path2D(), d: new Path2D() }; trace(e.p, q.b); e.d.moveTo(q.b[6] + o.dot, q.b[7]); e.d.arc(q.b[6], q.b[7], o.dot, 0, 7); });
+    S.th.forEach((q) => { const e = by[q.z] = by[q.z] || { p: new Path2D(), d: new Path2D() }; trace(e.p, q.b); dots(e.d, q, o.dot); }); S.floor(g, 1);
     for (const z in by) { const c = RGB[z], gr = g.createLinearGradient(0, S.h * 0.02, 0, S.h); gr.addColorStop(0, `rgba(${STEM},${o.line * 1.2})`); gr.addColorStop(0.55, `rgba(${c},${o.line})`); gr.addColorStop(1, `rgba(${c},${o.line * 1.5})`);
       g.strokeStyle = gr; g.lineWidth = o.lw; if (t < 1) g.setLineDash([L * ease(t), L * 2]); g.stroke(by[z].p); g.setLineDash([]);
-      const a = Math.max(0, (t - 0.55) / 0.45); if (a) { g.fillStyle = `rgba(${c},${(z === "out" ? 0.5 : 0.75) * a})`; g.fill(by[z].d); } }
+      const a = Math.max(0, (t - 0.55) / 0.45); if (a) { g.fillStyle = `rgba(${c},${(z === "out" ? 0.55 : 0.7) * a})`; g.fill(by[z].d); } }
   }
   function strand(g, S, b, z, o, on = 1, t = 1) {
-    const c = RGB[z], gr = g.createLinearGradient(0, b[1], 0, b[7]); gr.addColorStop(0, `rgba(${STEM},${0.75 * on})`); gr.addColorStop(0.45, `rgba(${c},${on})`); gr.addColorStop(1, `rgba(${c},${on})`);
+    const c = RGB[z], [ex, ey] = tail(b), gr = g.createLinearGradient(0, b[1], 0, ey); gr.addColorStop(0, `rgba(${STEM},${0.75 * on})`); gr.addColorStop(0.45, `rgba(${c},${on})`); gr.addColorStop(1, `rgba(${c},${on})`);
     const p = new Path2D(); trace(p, b); g.strokeStyle = gr; g.lineWidth = o.w; g.lineCap = "round"; const L = S.h * 2.2; if (t < 1) g.setLineDash([L * ease(t), L * 2]); g.stroke(p); g.setLineDash([]);
     const a = Math.max(0, (t - 0.6) / 0.4); if (!a) return;
-    const R = o.r * (0.4 + 0.6 * ease(a)), h = g.createRadialGradient(b[6], b[7], 0, b[6], b[7], R * 3); h.addColorStop(0, `rgba(${c},${0.3 * on * a})`); h.addColorStop(1, `rgba(${c},0)`); g.fillStyle = h; g.beginPath(); g.arc(b[6], b[7], R * 3, 0, 7); g.fill();
-    g.fillStyle = z === "out" ? `rgba(${STEM},${on})` : `rgb(${c})`; g.globalAlpha = on; g.beginPath(); g.arc(b[6], b[7], R, 0, 7); g.fill(); g.globalAlpha = 1;
+    const R = o.r * (0.4 + 0.6 * ease(a)), h = g.createRadialGradient(ex, ey, 0, ex, ey, R * 3); h.addColorStop(0, `rgba(${c},${0.3 * on * a})`); h.addColorStop(1, `rgba(${c},0)`); g.fillStyle = h; g.beginPath(); g.arc(ex, ey, R * 3, 0, 7); g.fill();
+    g.fillStyle = z === "out" ? `rgba(${STEM},${on})` : `rgb(${c})`; g.globalAlpha = on; g.beginPath(); g.arc(ex, ey, R, 0, 7); g.fill(); g.globalAlpha = 1;
   }
 
   const soft = (t) => t <= 0 ? 0 : t >= 1 ? 1 : t * t * t * (t * (6 * t - 15) + 10);
@@ -73,16 +75,16 @@ void main(){
       let ready = true, url = ""; new IntersectionObserver(([e]) => { if (!e.isIntersecting) { ready = true; return; } if (!ready || e.intersectionRatio < 0.35) return; ready = false; const old = url; img.src = url = URL.createObjectURL(blob); old && URL.revokeObjectURL(old); }, { threshold: [0, 0.35] }).observe(img);
     } catch (e) {} });
 
-  const point = (b, t) => { const u = 1 - t, c = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t]; return [c[0] * b[0] + c[1] * b[2] + c[2] * b[4] + c[3] * b[6], c[0] * b[1] + c[1] * b[3] + c[2] * b[5] + c[3] * b[7]]; };
-  const measure = (b, n = 60) => { const q = [[...point(b, 0), 0]]; for (let i = 1; i <= n; i++) { const p = point(b, i / n), o = q[i - 1]; q.push([...p, o[2] + Math.hypot(p[0] - o[0], p[1] - o[1])]); } return q; };
+  const point = (b, i, t) => { const u = 1 - t, c = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t], at = (k) => c[0] * b[i + k] + c[1] * b[i + 2 + k] + c[2] * b[i + 4 + k] + c[3] * b[i + 6 + k]; return [at(0), at(1)]; };
+  const measure = (b, n = 40) => { const q = [[b[0], b[1], 0]]; for (let s = 0; s + 6 < b.length; s += 6) for (let i = 1; i <= n; i++) { const p = point(b, s, i / n), o = q[q.length - 1]; q.push([...p, o[2] + Math.hypot(p[0] - o[0], p[1] - o[1])]); } return q; };
   /* 가는 실: 길이가 비슷한 것끼리 묶고, 묶음마다 시차를 두어 흘러내리게 합니다 */
-  function pour(S) { const r = rng(3), all = S.th.map((q) => ({ q, l: measure(q.b, 14)[14][2] })).sort((a, b) => a.l - b.l), out = [], C = 9, D = 7;
-    for (let c = 0; c < C; c++) { const part = all.slice(Math.floor(all.length * c / C), Math.floor(all.length * (c + 1) / C)), L = part[part.length - 1].l + 2, g = Array.from({ length: D }, (_, i) => ({ L, wait: (i + r()) / D, by: {} })); part.forEach(({ q }) => { const e = g[Math.floor(r() * D)].by; e[q.z] = e[q.z] || { p: new Path2D(), d: new Path2D() }; trace(e[q.z].p, q.b); e[q.z].d.moveTo(q.b[6] + S.dot, q.b[7]); e[q.z].d.arc(q.b[6], q.b[7], S.dot, 0, 7); }); out.push(...g); } return out; }
-  function pouring(top, S, sets, ms, o, done) { let g = top; g.clearRect(0, 0, S.w, S.h); const ink = {}; for (const z in RGB) { const c = RGB[z], q = g.createLinearGradient(0, S.h * 0.02, 0, S.h); q.addColorStop(0, `rgba(${STEM},${o.line * 1.2})`); q.addColorStop(0.55, `rgba(${c},${o.line})`); q.addColorStop(1, `rgba(${c},${o.line * 1.5})`); ink[z] = q; }
-    g.lineWidth = o.lw; g.lineCap = "butt"; sets.forEach((q) => { const t = (ms - q.wait * 1900) / 2600; if (t <= 0 || q.done) return; q.done = t >= 1; g = q.done ? done : top; g.lineWidth = o.lw; g.lineCap = "butt"; const p = soft(t), a = soft((t - 0.78) / 0.22); for (const z in q.by) { g.setLineDash(p < 1 ? [q.L * p, q.L * 2] : []); g.globalAlpha = Math.min(1, t * 4); g.strokeStyle = ink[z]; g.stroke(q.by[z].p); g.globalAlpha = 1; if (a) { g.fillStyle = `rgba(${RGB[z]},${(z === "out" ? 0.5 : 0.75) * a})`; g.fill(q.by[z].d); } } g.setLineDash([]); }); }
+  function pour(S) { const r = rng(3), all = S.th.map((q) => ({ q, l: measure(q.b, 14).pop()[2] })).sort((a, b) => a.l - b.l), out = [], C = 9, D = 7;
+    for (let c = 0; c < C; c++) { const part = all.slice(Math.floor(all.length * c / C), Math.floor(all.length * (c + 1) / C)), L = part[part.length - 1].l + 2, g = Array.from({ length: D }, (_, i) => ({ L, wait: (i + r()) / D, by: {} })); part.forEach(({ q }) => { const e = g[Math.floor(r() * D)].by; e[q.z] = e[q.z] || { p: new Path2D(), d: new Path2D() }; trace(e[q.z].p, q.b); dots(e[q.z].d, q, S.dot); }); out.push(...g); } return out; }
+  function pouring(top, S, sets, ms, o, done) { let g = top; g.clearRect(0, 0, S.w, S.h); S.floor(g, soft((ms - 1500) / 1500)); const ink = {}; for (const z in RGB) { const c = RGB[z], q = g.createLinearGradient(0, S.h * 0.02, 0, S.h); q.addColorStop(0, `rgba(${STEM},${o.line * 1.2})`); q.addColorStop(0.55, `rgba(${c},${o.line})`); q.addColorStop(1, `rgba(${c},${o.line * 1.5})`); ink[z] = q; }
+    g.lineWidth = o.lw; g.lineCap = "butt"; sets.forEach((q) => { const t = (ms - q.wait * 1900) / 2600; if (t <= 0 || q.done) return; q.done = t >= 1; g = q.done ? done : top; g.lineWidth = o.lw; g.lineCap = "butt"; const p = soft(t), a = soft((t - 0.78) / 0.22); for (const z in q.by) { g.setLineDash(p < 1 ? [q.L * p, q.L * 2] : []); g.globalAlpha = Math.min(1, t * 4); g.strokeStyle = ink[z]; g.stroke(q.by[z].p); g.globalAlpha = 1; if (a) { g.fillStyle = `rgba(${RGB[z]},${(z === "out" ? 0.55 : 0.7) * a})`; g.fill(q.by[z].d); } } g.setLineDash([]); }); }
   /* 밝은 선 하나가 내려와 점으로 맺힙니다 */
   function fall(k, S, m, o, t) { if (t <= 0) return; if (t >= 1) return strand(k, S, m.b, m.p.z, o); const q = m.len, p = soft(t / 0.84), d = p * q[q.length - 1][2], c = RGB[m.p.z], b = m.b; let i = 1; while (i < q.length - 1 && q[i][2] < d) i++; const u = (d - q[i - 1][2]) / (q[i][2] - q[i - 1][2]), x = q[i - 1][0] + (q[i][0] - q[i - 1][0]) * u, y = q[i - 1][1] + (q[i][1] - q[i - 1][1]) * u;
-    const G = k.createLinearGradient(0, b[1], 0, b[7]); G.addColorStop(0, `rgba(${STEM},.75)`); G.addColorStop(0.45, `rgba(${c},1)`); G.addColorStop(1, `rgba(${c},1)`); k.strokeStyle = G; k.lineWidth = o.w; k.lineCap = k.lineJoin = "round"; k.globalAlpha = Math.min(1, t * 5); k.beginPath(); for (let j = 0; j < i; j++) k.lineTo(q[j][0], q[j][1]); k.lineTo(x, y); k.stroke();
+    const G = k.createLinearGradient(0, b[1], 0, tail(b)[1]); G.addColorStop(0, `rgba(${STEM},.75)`); G.addColorStop(0.45, `rgba(${c},1)`); G.addColorStop(1, `rgba(${c},1)`); k.strokeStyle = G; k.lineWidth = o.w; k.lineCap = k.lineJoin = "round"; k.globalAlpha = Math.min(1, t * 5); k.beginPath(); for (let j = 0; j < i; j++) k.lineTo(q[j][0], q[j][1]); k.lineTo(x, y); k.stroke();
     const a = soft((t - 0.7) / 0.3), R = o.r * (0.34 + 0.66 * a), H = k.createRadialGradient(x, y, 0, x, y, R * 3.4); H.addColorStop(0, `rgba(${c},.34)`); H.addColorStop(1, `rgba(${c},0)`); k.fillStyle = H; k.beginPath(); k.arc(x, y, R * 3.4, 0, 7); k.fill(); k.fillStyle = m.p.z === "out" ? `rgb(${STEM})` : `rgb(${c})`; k.beginPath(); k.arc(x, y, R, 0, 7); k.fill(); k.globalAlpha = 1; }
 
   /* 올라온 글 모으기 */
@@ -94,12 +96,12 @@ void main(){
 
   function flow(box, first) {
     const w = box.clientWidth, h = box.clientHeight; if (!w || box.dataset.w == w) return; box.dataset.w = w; box.textContent = "";
-    const sm = w < 700, S = scene(w, h, MAIN, { seed: 12, n: sm ? 620 : 1300, pile: 0.36, foot: sm ? 40 : 56, cx: 0.5, top: 0, span: 1240 });
-    const g = canvas(box, w, h), k = canvas(box, w, h), th = { line: sm ? 0.075 : 0.06, lw: sm ? 0.6 : 0.8, dot: sm ? 0.8 : 1.05 }, st = { w: sm ? 1.6 : 2.2, r: sm ? 4.5 : 6 };
+    const sm = w < 700, S = scene(w, h, { seed: 12, n: sm ? 640 : 1300, foot: sm ? 30 : 48, side: sm ? 14 : 60, top: 0 });
+    const g = canvas(box, w, h), k = canvas(box, w, h), th = { line: sm ? 0.085 : 0.07, lw: sm ? 0.65 : 0.8, dot: sm ? 0.95 : 1.25 }, st = { w: sm ? 1.6 : 2.2, r: sm ? 4.5 : 6 };
     const seat = { out: rng(11), own: rng(22), key: rng(33) }, made = [];
-    posts.forEach((p) => { const R = seat[p.z]; let best = null; for (let n = 0; n < 24; n++) { const q = S.pick((x) => zoneOf(MAIN, x) === p.z, R), y = S.base - (0.12 + 0.76 * R()) * q.v * S.pile, x = S.X(q.x);
+    posts.forEach((p) => { const R = seat[p.z]; let best = null; for (let n = 0; n < 24; n++) { const [x, y] = S.pick(p.z, R);
         const d = Math.min(1e3, ...made.map((m) => Math.hypot(m.x - x, m.y - y))); if (!best || d > best.d + 6) best = { x, y, d }; if (d > 60) break; }
-      made.push({ p, x: best.x, y: best.y, b: S.curve(best.x, best.y, R) }); });
+      made.push({ p, x: best.x, y: best.y, b: S.curve(p.z, best.x, best.y, R) }); });
     const many = made.length > 24;
     const top = (hot, t = 1) => { k.clearRect(0, 0, w, h); const f = hot; [...made].sort((a, b) => (a === f) - (b === f)).forEach((m, n) => strand(k, S, m.b, m.p.z, m === f ? { w: st.w * 1.25, r: st.r * 1.3 } : { w: many ? st.w * 0.6 : st.w, r: many ? st.r * 0.75 : st.r }, f && m !== f ? 0.28 : many && m !== f ? 0.8 : 1, t)); };
     const tip = document.createElement("a"); tip.className = "tip"; box.appendChild(tip); let open = null, touch = false;
