@@ -1,10 +1,10 @@
 ---
-pagetitle: "AI, 수학, 철학 생각 아카이브"
+pagetitle: "생각 복기"
 listing:
   id: archive
   template: _design/home.ejs
   contents:
-    - posts
+    - posts/*/index.qmd
     - links.yml
   sort: "date desc"
   page-size: 10000
@@ -12,7 +12,7 @@ listing:
 
 ```{=html}
 <header class="hero">
-<h1>AI, 수학, 철학<br>생각 아카이브</h1>
+<h1>생각 복기</h1>
 <div class="flow" data-flow="home"></div>
 </header>
 ```

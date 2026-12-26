@@ -1,9 +1,10 @@
 project:
   type: website
-  post-render: _design/pictures.ts
+  post-render: _design/finish.ts
   output-dir: _site
   render:
     - "*.qmd"
+    - "en/*.qmd"
     - "posts/**/*.qmd"
 
 lang: ko
@@ -12,7 +13,7 @@ date-format: "YYYY. M. D."
 website:
   title: "Taehyun Cho"
   site-url: https://talium0713.github.io/blog
-  description: "AI, 수학, 철학에 대한 생각 아카이브"
+  description: "조태현의 AI, 수학, 철학 블로그"
   open-graph: true
   twitter-card: true
   navbar:

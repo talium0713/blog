@@ -3,25 +3,28 @@ const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").re
 const yes = (v) => v === true || v === "true";
 const out = (i) => /^https?:/.test(i.path);
 const zone = (i) => out(i) ? "out" : yes(i.pin) || yes(i.accent) ? "key" : "own";
-const key = (i) => out(i) ? i.path : i.path.replace(/^\//, "").replace(/\/index\.(qmd|html)$/, "");
+const key = (i) => out(i) ? i.path : i.path.replace(/^(\.\.)?\//, "").replace(/\/index\.(qmd|html)$/, "");
 const pic = (i) => i.image ? `<span class="pic"><img src="${esc(i.image)}" alt="" loading="lazy"></span>` : "";
 const link = (i) => `href="${i.path}"${out(i) ? ' target="_blank" rel="noopener"' : ""}`;
 const pin = (i) => `<a class="pin" hidden data-key="${esc(key(i))}" data-on="${yes(i.pin)}"></a>`;
+const en = typeof templateParams !== "undefined" && templateParams?.lang === "en";
+const EN = { "글": "Essay", "유튜브": "YouTube", "책": "Book", "논문": "Paper", "포스트": "Post", "견본": "Sample" };
+const say = (c) => en ? EN[c] || c : c;
 const cats = {}; items.forEach(i => (i.categories || []).forEach(c => cats[c] = (cats[c] || 0) + 1));
 const names = Object.keys(cats).sort((a, b) => (b === "글") - (a === "글") || cats[b] - cats[a]);
 const top = items.filter(i => yes(i.pin));
 %>
 ```{=html}
 <div class="home">
-<% if (top.length) { %><section class="tops<%= top.length > 1 ? " many" : "" %>" aria-label="고정한 글">
-<% top.forEach(i => { %><div class="feature<%= i.image ? " has-pic" : "" %>"><a <%= link(i) %>><%= pic(i) %><span class="copy"><strong><%= esc(i.title) %></strong><span class="when"><b class="<%= zone(i) %>"><%= esc((i.categories || []).join(", ")) %></b><span><%= i.date %></span></span></span></a><%= pin(i) %></div>
+<% if (top.length) { %><section class="tops<%= top.length > 1 ? " many" : "" %>" aria-label="<%= en ? "Pinned" : "고정한 글" %>">
+<% top.forEach(i => { %><div class="feature<%= i.image ? " has-pic" : "" %>"><a <%= link(i) %>><%= pic(i) %><span class="copy"><strong><%= esc(i.title) %></strong><span class="when"><b class="<%= zone(i) %>"><%= esc((i.categories || []).map(say).join(", ")) %></b><span><%= i.date %></span></span></span></a><%= pin(i) %></div>
 <% }) %></section>
 <% } %><section>
-<div class="bar"><h2>최근</h2>
-<div class="cats"><button type="button" class="on" data-cat="">전체 <span><%= items.length %></span></button><% names.forEach(c => { %><button type="button" data-cat="<%= esc(c) %>"><%= esc(c) %> <span><%= cats[c] %></span></button><% }) %></div></div>
+<div class="bar"><h2><%= en ? "Recent" : "최근" %></h2>
+<div class="cats"><button type="button" class="on" data-cat=""><%= en ? "All" : "전체" %> <span><%= items.length %></span></button><% names.forEach(c => { %><button type="button" data-cat="<%= esc(c) %>"><%= esc(say(c)) %> <span><%= cats[c] %></span></button><% }) %></div></div>
 <ol class="items">
-<% items.forEach(i => { %><li class="item <%= zone(i) %><%= i.image ? " has-pic" : "" %>" data-cats="<%= esc((i.categories || []).join("|")) %>"><a class="row" <%= link(i) %>><span class="when"><b><%= esc((i.categories || []).join(", ")) %></b><span><%= i.date %></span></span><strong><%= esc(i.title) %></strong><%= pic(i) %></a><%= pin(i) %></li>
-<% }) %></ol><button type="button" class="more" hidden>더 보기</button>
+<% items.forEach(i => { %><li class="item <%= zone(i) %><%= i.image ? " has-pic" : "" %>" data-cats="<%= esc((i.categories || []).join("|")) %>"><a class="row" <%= link(i) %>><span class="when"><b><%= esc((i.categories || []).map(say).join(", ")) %></b><span><%= i.date %></span></span><strong><%= esc(i.title) %></strong><%= pic(i) %></a><%= pin(i) %></li>
+<% }) %></ol><button type="button" class="more" hidden><%= en ? "Show more" : "더 보기" %></button>
 </section>
 </div>
 ```

@@ -25,6 +25,7 @@ a:hover { text-decoration: none; }
 #quarto-header .navbar-container { flex-wrap: nowrap; max-width: 1068px; margin: 0 auto; padding: 0 44px; }
 .navbar-brand-container { margin: 0 !important; } .navbar-nav { margin-left: auto; gap: 26px; flex-direction: row; }
 .navbar-title { color: #fff; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.lang { display: flex; order: 99; margin-left: 26px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.18); } .lang a { padding: 3px 11px; border-radius: 999px; color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.5; text-decoration: none; } .lang a.on { background: #fff; color: #0f55ad; }
 .navbar .nav-link { padding: 0 !important; font-size: 14px; color: rgba(255,255,255,.8) !important; } .navbar .nav-link:hover, .navbar .nav-link.active { color: #fff !important; }
 
 #quarto-content { display: block; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
@@ -83,7 +84,7 @@ figure img, video { max-width: 100%; height: auto; border-radius: 18px; } figcap
   #quarto-content:not(:has(.home)) > *:not(.post-head):not(.foot) { margin-left: 24px; margin-right: 24px; font-size: 17.5px; }
 }
 @media (max-width: 734px) {
-  #quarto-header .navbar-container { padding: 0 22px; } .navbar-nav { gap: 20px; }
+  #quarto-header .navbar-container { padding: 0 22px; } .navbar-nav { gap: 16px; } .lang { margin-left: 16px; } .lang a { padding: 5px 10px; }
   .hero { padding-top: 98px !important; } .hero .flow { height: 390px; margin-top: 22px; }
   .home { padding: 40px 20px 20px; }
   .feature { border-radius: 26px; } .feature > a:first-child { flex-direction: column; } .feature .copy { gap: 28px; padding: 28px 26px; } .feature strong, .many .feature strong { font-size: 27px; } .feature .pic { flex: none; min-height: 0; height: 210px; }

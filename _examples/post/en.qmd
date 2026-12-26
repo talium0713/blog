@@ -1,0 +1,14 @@
+---
+title: "Title"
+date: 2027-01-01
+date-format: "MMMM D, YYYY"
+categories: [Essay]
+lang: en
+toc: false
+draft: true
+crossref:
+  eq-prefix: "Eq."
+  fig-prefix: "Figure"
+---
+
+The English version goes here. Without this file, the post simply appears in Korean only.

@@ -1,4 +1,4 @@
-# AI, 수학, 철학 생각 아카이브
+# 생각 복기
 
 https://talium0713.github.io/blog
 
@@ -13,6 +13,9 @@ https://talium0713.github.io/blog
 2. `draft: true` 를 지우고 push 하면 자동으로 게시됩니다.
 
 수식, 그림, GIF 넣는 법은 `_examples/sample/index.qmd` 에 있습니다. 저장소가 공개라서 `draft: true` 인 원고도 GitHub에서는 보입니다. 보여주고 싶지 않은 글은 `_drafts/` 에 둡니다.
+
+## 영어판
+글 폴더에 `en.qmd` 를 넣으면 그 글에 KO / EN 버튼이 생기고 영어 첫 화면(`/en/`)에도 영어 제목으로 나옵니다. 없으면 한국어 글로 연결됩니다. 한국어 글을 고치면 `en.qmd` 도 함께 고쳐야 합니다.
 
 ## 고정하기
 https://talium0713.github.io/blog/?me 를 한 번 열면 그 브라우저에만 고정 버튼이 보입니다 (`?me=off` 로 숨김). 버튼을 누르면 GitHub 이슈 화면이 열리고, 저장소 주인이 만든 이슈만 반영됩니다. 직접 하려면 글 앞부분이나 `links.yml` 항목에 `pin: true` 를 적습니다.

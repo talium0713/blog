@@ -1,0 +1,26 @@
+---
+pagetitle: "Thoughts, Replayed"
+description: "Taehyun Cho's blog on AI, math and philosophy"
+lang: en
+listing:
+  id: archive-en
+  template: ../_design/home.ejs
+  template-params:
+    lang: en
+  contents:
+    - ../posts/*/index.qmd
+    - ../links.yml
+  sort: "date desc"
+  date-format: "MMM D, YYYY"
+  page-size: 10000
+---
+
+```{=html}
+<header class="hero">
+<h1>Thoughts, Replayed</h1>
+<div class="flow" data-flow="home"></div>
+</header>
+```
+
+::: {#archive-en}
+:::
