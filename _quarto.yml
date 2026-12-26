@@ -1,0 +1,34 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "pinned/**/*.qmd"
+    - "posts/**/*.qmd"
+
+lang: ko
+
+website:
+  title: "Taehyun Cho"
+  site-url: https://talium0713.github.io/blog
+  description: "AI를 연구하며 쓴 글과, 보고 읽은 것들"
+  open-graph: true
+  twitter-card: true
+  navbar:
+    right:
+      - text: "전체"
+        href: index.qmd
+      - text: "홈페이지"
+        href: https://talium0713.github.io
+
+format:
+  html:
+    theme: [cosmo, theme.scss]
+    html-math-method: katex
+    toc: true
+    toc-title: "목차"
+    link-external-newwindow: true
+
+crossref:
+  eq-prefix: "식"
+  fig-prefix: "그림"
