@@ -20,20 +20,20 @@ body { padding-top: 0 !important; line-height: 1.6; letter-spacing: -.011em; wor
 a:hover { text-decoration: none; }
 
 /* 상단 바 */
-#quarto-header { position: fixed !important; inset: 0 0 auto; transform: none !important; background: rgba(19,104,206,.86); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: background .3s; }
+#quarto-header { position: fixed !important; inset: 0 0 auto; transform: none !important; background: rgba(54,77,105,.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); transition: background .3s; }
 .at-top #quarto-header { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .hero, .post-head { position: relative; } .hero > *, .post-head > * { position: relative; } .tex { position: absolute !important; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #quarto-header .navbar { background: none !important; border: 0; box-shadow: none; padding: 0; min-height: 52px; }
 #quarto-header .navbar-container { flex-wrap: nowrap; max-width: 1068px; margin: 0 auto; padding: 0 44px; }
 .navbar-brand-container { margin: 0 !important; } .navbar-nav { margin-left: auto; gap: 26px; flex-direction: row; }
 .navbar-title { color: #fff; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
-.lang { display: flex; order: 99; margin-left: 26px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.18); } .lang a { padding: 3px 11px; border-radius: 999px; color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.5; text-decoration: none; } .lang a.on { background: #fff; color: #0f55ad; }
+.lang { display: flex; order: 99; margin-left: 26px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.18); } .lang a { padding: 3px 11px; border-radius: 999px; color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.5; text-decoration: none; } .lang a.on { background: #fff; color: #364d69; }
 .navbar .nav-link { padding: 0 !important; font-size: 14px; color: rgba(255,255,255,.8) !important; } .navbar .nav-link:hover, .navbar .nav-link.active { color: #fff !important; }
 
 #quarto-content { display: block; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
 
 /* 첫 화면 */
-.hero { background: linear-gradient(180deg, $blue 0%, #0f58b4 38%, #0c3f86 78%, #0b3673 100%); padding-top: 124px !important; overflow: hidden; }
+.hero { background: linear-gradient(180deg, #4d6785 0%, #364d69 45%, #233549 100%); padding-top: 124px !important; overflow: hidden; }
 .hero h1 { margin: 0; padding: 0 24px; text-align: center; color: #fff; font-size: clamp(40px, 6.2vw, 76px); line-height: 1.16; font-weight: 700; letter-spacing: -.04em; }
 .flow { position: relative; } .flow canvas { position: absolute; inset: 0; } .hero .flow { height: 500px; margin-top: 34px; }
 .tip { position: absolute; z-index: 2; width: max-content; max-width: min(380px, calc(100% - 24px)); padding: 13px 20px 15px; border-radius: 18px; background: rgba(10,38,84,.66); backdrop-filter: saturate(180%) blur(22px); -webkit-backdrop-filter: saturate(180%) blur(22px); color: #f5f5f7; line-height: 1.4; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .22s, transform .22s; }
@@ -69,7 +69,7 @@ a:hover { text-decoration: none; }
 .more { display: block; margin: 28px auto 0; min-height: 46px; padding: 0 26px; border: 0; border-radius: 999px; background: #e4e4e8; color: $ink; font: inherit; font-size: 16px; font-weight: 500; } .more[hidden] { display: none; }
 
 /* 글 */
-.post-head { max-width: none !important; margin: 0; padding: 128px 24px 68px !important; text-align: center; background: linear-gradient(180deg, $blue 0%, #0f55ad 100%); }
+.post-head { max-width: none !important; margin: 0; padding: 128px 24px 68px !important; text-align: center; background: linear-gradient(180deg, #4d6785 0%, #364d69 45%, #233549 100%); }
 .post-head .meta { display: flex; justify-content: center; gap: 14px; margin: 0; font-size: 15px; color: rgba(255,255,255,.82); }
 .post-head h1 { max-width: 860px; margin: 14px auto 0; color: #fff; font-size: clamp(32px, 5vw, 52px); line-height: 1.24; font-weight: 700; letter-spacing: -.04em; }
 #quarto-content:not(:has(.home)) > *:not(.post-head):not(.foot) { max-width: 692px; margin-left: auto; margin-right: auto; font-size: 18.5px; line-height: 1.86; letter-spacing: -.008em; }
