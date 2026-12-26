@@ -2,7 +2,7 @@
 title: "Title"
 date: 2027-01-01
 date-format: "MMMM D, YYYY"
-categories: [Essay]
+categories: [Research]  # Research or Life
 lang: en
 toc: false
 draft: true

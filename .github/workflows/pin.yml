@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       request:
-        description: "pin: posts/why-ai 또는 unpin: https://..."
+        description: "pin: posts/why-ai 또는 unpin: posts/why-ai"
         required: true
 permissions:
   contents: write

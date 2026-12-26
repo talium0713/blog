@@ -2,7 +2,7 @@
 title: "Why I Started Doing AI Research"
 date: 2026-12-25
 date-format: "MMMM D, YYYY"
-categories: [Essay]
+categories: [Research]
 lang: en
 toc: false
 ---
@@ -21,7 +21,7 @@ As I thought about it, I also became interested in how to make games fun. Could 
 
 Still, thinking about that topic is how I came across reinforcement learning. My professor was teaching it in the lab, and [Dr. Seungyub Han](https://seungyubhan.github.io), who was a senior PhD student then, listened to what I wanted to work on and suggested I try reinforcement learning. *Reinforcement learning? What's that?* That was the first time I heard the name of the field.
 
-So I found [David Silver's lectures](https://www.youtube.com/watch?v=2pWv7GOvuf0) and studied [*Reinforcement Learning: An Introduction*](http://incompleteideas.net/book/the-book-2nd.html) by Richard Sutton and Andrew Barto on my own, learning things one at a time. As I studied, my goal became a little clearer too. If I wanted to do research that brings my own values and ideas into AI, I shouldn't try to solve one big problem all at once. I should study what I needed, step by step, and build up a field of my own.
+So I found [David Silver's lectures](https://www.youtube.com/watch?v=2pWv7GOvuf0){title="RL Course by David Silver, Lecture 1"} and studied [*Reinforcement Learning: An Introduction*](http://incompleteideas.net/book/the-book-2nd.html){.book title="Reinforcement Learning: An Introduction (Sutton & Barto)"} by Richard Sutton and Andrew Barto on my own, learning things one at a time. As I studied, my goal became a little clearer too. If I wanted to do research that brings my own values and ideas into AI, I shouldn't try to solve one big problem all at once. I should study what I needed, step by step, and build up a field of my own.
 
 ## If you are looking for a research topic
 

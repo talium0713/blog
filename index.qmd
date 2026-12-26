@@ -5,7 +5,6 @@ listing:
   template: _design/home.ejs
   contents:
     - posts/*/index.qmd
-    - links.yml
   sort: "date desc"
   page-size: 10000
 ---

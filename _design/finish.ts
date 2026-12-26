@@ -1,7 +1,10 @@
 // 사이트를 만든 뒤 마무리합니다.
+// 0. 글 안에서 링크한 자료와 sources.yml 의 자료를 논문, 유튜브, 책, 포스트로 나눠 첫 화면에 모읍니다.
 // 1. 글 안의 첫 이미지나 GIF를 첫 화면 목록에 넣습니다. 없으면 아무 그림도 넣지 않습니다.
 // 2. 영어 첫 화면에서는 en.qmd 가 있는 글을 영어 제목과 주소로 바꾸고, 없는 글에는 "In Korean" 을 붙입니다.
 // 3. 영어판이 있는 페이지 위쪽에 KO / EN 버튼을 넣습니다.
+import { parse } from "stdlib/yaml";
+
 const site = Deno.env.get("QUARTO_PROJECT_OUTPUT_DIR") ?? "_site";
 const read = (p: string) => { try { return Deno.readTextFileSync(`${site}/${p}`); } catch { return ""; } };
 const at = (href: string, page: string) => { const p = new URL(href, `http://x/${page}`).pathname.slice(1); return p === "" || p.endsWith("/") ? p + "index.html" : p; };
@@ -34,6 +37,53 @@ function home(page: string, en: boolean) {
 }
 home("index.html", false);
 home("en/index.html", true);
+
+/* 자료 모으기 */
+const KINDS: [string, string, string, RegExp | null][] = [
+  ["논문", "Paper", "paper", /^(www\.)?(arxiv\.org|openreview\.net|doi\.org|dl\.acm\.org|jmlr\.org|proceedings\.mlr\.press|(proceedings|papers)\.(neurips|nips)\.cc|aclanthology\.org)$/],
+  ["유튜브", "YouTube", "youtube", /^((www|m)\.)?(youtube\.com|youtu\.be)$/],
+  ["책", "Book", "book", null],
+  ["포스트", "Article", "post", null],
+];
+type Source = { url: string; kind: string; title: string; date: string; named: boolean; from: { href: string; title: string }[] };
+const plain = (s: string) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const same = (url: string) => { const u = new URL(url.replace(/&amp;/g, "&")), v = u.searchParams.get("v");
+  if (/youtu/.test(u.hostname) && (v || u.hostname === "youtu.be")) return "yt:" + (v ?? u.pathname.slice(1));
+  return (u.hostname.replace(/^www\./, "") + u.pathname + u.search).replace(/^arxiv\.org\/(?:abs|pdf|html)\/([\d.]+?)(?:v\d+)?(?:\.pdf)?$/, "arxiv:$1").replace(/\/$/, ""); };
+const esc = (s: string) => s.replace(/&(?!\w+;|#\d+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function sources(page: string, en: boolean) {
+  const found = new Map<string, Source>(), up = en ? "../" : "";
+  const add = (s: Omit<Source, "from">, from?: Source["from"][0]) => { const k = same(s.url), old = found.get(k) ?? { ...s, from: [] };
+    if (s.date > old.date) old.date = s.date; if (s.named && !old.named) { old.title = s.title; old.named = true; } if (from && !old.from.some((f) => f.href === from.href)) old.from.push(from); found.set(k, old); };
+  for (const s of (parse(Deno.readTextFileSync("sources.yml")) ?? []) as Record<string, unknown>[]) {
+    if (!KINDS.some((k) => k[0] === s.kind)) throw new Error(`sources.yml: kind 는 논문, 유튜브, 책, 포스트 중 하나여야 합니다 (${s.title})`);
+    add({ url: esc(String(s.path)), kind: String(s.kind), title: esc(String(s.title)), named: true, date: s.date instanceof Date ? s.date.toISOString().slice(0, 10) : String(s.date) });
+  }
+  for (const d of Deno.readDirSync(`${site}/posts`)) {
+    if (!d.isDirectory) continue;
+    const dir = `posts/${d.name}/`, path = en && read(dir + "en.html") ? dir + "en.html" : dir + "index.html", post = read(path);
+    const start = post.indexOf('id="title-block-header"'), body = post.slice(start, post.indexOf('<footer class="foot"', start));
+    if (start < 0) continue;
+    const date = Deno.readTextFileSync(dir + "index.qmd").match(/^date:\s*["']?(\d{4}-\d\d-\d\d)/m)?.[1] ?? "2026-12-25", title = plain(post.match(/<h1[^>]*class="title[^"]*"[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "");
+    for (const [, tag, text] of body.matchAll(/<a\s([^>]*)>([\s\S]*?)<\/a>/g)) {
+      const get = (n: string) => tag.match(new RegExp(`(?:^|\\s)${n}="([^"]*)"`))?.[1], url = get("href") ?? "", cls = (get("class") ?? "").split(/\s+/);
+      if (!/^https?:/.test(url) || cls.includes("skip")) continue;
+      const kind = KINDS.find((k) => cls.includes(k[2])) ?? KINDS.find((k) => k[3]?.test(new URL(url).hostname));
+      if (kind) add({ url, kind: kind[0], title: get("title") ?? plain(text), named: !!get("title"), date }, { href: up + path, title });
+    }
+  }
+  const all = [...found.values()].sort((a, b) => b.date.localeCompare(a.date)), name = (k: string) => en ? KINDS.find((x) => x[0] === k)![1] : k;
+  const day = (s: string) => { const [y, m, d] = s.split("-").map(Number); return en ? new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : `${y}. ${m}. ${d}.`; };
+  const tabs = KINDS.map(([k]) => [k, all.filter((s) => s.kind === k).length] as const).filter(([, n]) => n)
+    .map(([k, n], i) => `${i ? "" : '<i class="gap"></i>'}<button type="button" data-cat="${k}">${name(k)} <span>${n}</span></button>`).join("");
+  const rows = all.map((s) => `<li class="item out" data-cats="${s.kind}" hidden><a class="row" href="${s.url}" target="_blank" rel="noopener"><span class="when"><b>${name(s.kind)}</b><span>${day(s.date)}</span></span><strong>${s.title}</strong></a>${s.from.length ? `<p class="from"><span>${en ? "Mentioned in" : "소개한 글"}</span>${s.from.map((f) => `<a href="${f.href}">${f.title}</a>`).join("")}</p>` : ""}</li>`).join("\n");
+  const html = read(page);
+  if (!html.includes("<!--source-tabs-->") || !html.includes("<!--sources-->")) throw new Error("첫 화면에서 자료 넣을 자리를 찾지 못했습니다.");
+  Deno.writeTextFileSync(`${site}/${page}`, html.replace("<!--source-tabs-->", () => tabs).replace("<!--sources-->", () => rows));
+}
+sources("index.html", false);
+sources("en/index.html", true);
 
 const pages = ["index.html", "en/index.html"];
 for (const d of Deno.readDirSync(`${site}/posts`)) if (d.isDirectory) pages.push(`posts/${d.name}/index.html`, `posts/${d.name}/en.html`);

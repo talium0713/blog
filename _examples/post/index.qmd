@@ -1,7 +1,7 @@
 ---
 title: "제목"
 date: 2027-01-01
-categories: [글]
+categories: [연구]  # 연구 또는 일상
 image: cover.png
 draft: true
 ---

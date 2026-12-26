@@ -73,7 +73,7 @@
   flows(true); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { flows(false); }, 120); });
 
   const lis = [...document.querySelectorAll(".items .item")], more = document.querySelector(".more"), btn = [...document.querySelectorAll(".cats button")]; let cat = "", max = 20;
-  const list = () => { const ok = lis.filter((l) => cat ? l.dataset.cats.split("|").includes(cat) : true); lis.forEach((l) => l.hidden = true); ok.slice(0, max).forEach((l) => l.hidden = false); more.hidden = ok.length <= max; };
+  const list = () => { const ok = lis.filter((l) => cat ? l.dataset.cats.split("|").includes(cat) : !l.classList.contains("out")); lis.forEach((l) => l.hidden = true); ok.slice(0, max).forEach((l) => l.hidden = false); more.hidden = ok.length <= max; };
   btn.forEach((b) => b.addEventListener("click", () => { cat = b.dataset.cat; max = 20; btn.forEach((o) => { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b); }); list(); }));
   more.addEventListener("click", () => { max += 20; list(); }); list();
 
