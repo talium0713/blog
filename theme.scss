@@ -101,3 +101,4 @@ figure img, video { max-width: 100%; height: auto; border-radius: 18px; } figcap
   .katex-display > .katex > .katex-html > .tag, .katex-display > .katex > .katex-html > .katex-tag { position: static !important; display: inline-block; padding-left: 1.5em; }
 }
 @media (prefers-reduced-motion: reduce) { .feature, .tip { transition: none; } }
+#quarto-content:not(:has(.home)) > p > img { display: block; width: 100%; border-radius: 18px; }

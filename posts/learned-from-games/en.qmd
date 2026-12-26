@@ -13,7 +13,7 @@ To win a game, you have to think about what the other person is thinking. In fro
 
 But while you are playing, you can't see everything, and you don't have much time to think. You have to pick out which information matters right now. You learn this more after the game than during it. When you go back over it, you see what you missed, and that changes what you look at first the next time.
 
-![Go all the way to the end, then return to the fork and try another path.](replay.gif){fig-alt="A signal travels along neurons to the end, returns to a fork, and takes another path"}
+![Go all the way to the end, then come back to the middle and try it differently.](bounce.gif){fig-alt="A ball bounces to the end, returns to the middle, and bounces a different way"}
 
 Going back over a game also makes you look at the result and the decision separately. You can make a good decision and still lose, or win because you were lucky. Often you can't tell which it was from a single game. All you can do then is remember that you weren't sure, and try something different when a similar situation comes up.
 
