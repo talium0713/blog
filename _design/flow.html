@@ -3,7 +3,7 @@
 /* 가는 실 하나가 일어날 수 있었던 일, 밝은 점 하나가 실제로 올린 글.
    왼쪽 봉우리는 외부 자료, 오른쪽 봉우리는 직접 쓴 글, 자홍색 꼬리는 고정했거나 accent: true 인 글. */
 (async () => {
-  const RGB = { out: "206,216,232", own: "112,214,255", key: "255,104,170" };
+  const RGB = { out: "122,142,172", own: "18,104,214", key: "232,40,122" }, STEM = "22,52,98"; // 외부 자료, 직접 쓴 글, 고정글, 가닥이 시작되는 색
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.getElementById("quarto-content"); root && root.setAttribute("role", "main");
   const isHome = !!document.querySelector(".home"); document.body.classList.toggle("is-home", isHome);
@@ -29,35 +29,30 @@
   function threads(g, S, t, o) {
     g.clearRect(0, 0, S.w, S.h); const L = S.h * 2.2, by = {};
     S.th.forEach((q) => { const e = by[q.z] = by[q.z] || { p: new Path2D(), d: new Path2D() }; trace(e.p, q.b); e.d.moveTo(q.b[6] + o.dot, q.b[7]); e.d.arc(q.b[6], q.b[7], o.dot, 0, 7); });
-    for (const z in by) { const c = RGB[z], gr = g.createLinearGradient(0, S.h * 0.02, 0, S.h); gr.addColorStop(0, `rgba(236,236,241,${o.line * 1.2})`); gr.addColorStop(0.55, `rgba(${c},${o.line})`); gr.addColorStop(1, `rgba(${c},${o.line * 1.5})`);
+    for (const z in by) { const c = RGB[z], gr = g.createLinearGradient(0, S.h * 0.02, 0, S.h); gr.addColorStop(0, `rgba(${STEM},${o.line * 1.2})`); gr.addColorStop(0.55, `rgba(${c},${o.line})`); gr.addColorStop(1, `rgba(${c},${o.line * 1.5})`);
       g.strokeStyle = gr; g.lineWidth = o.lw; if (t < 1) g.setLineDash([L * ease(t), L * 2]); g.stroke(by[z].p); g.setLineDash([]);
       const a = Math.max(0, (t - 0.55) / 0.45); if (a) { g.fillStyle = `rgba(${c},${(z === "out" ? 0.5 : 0.75) * a})`; g.fill(by[z].d); } }
   }
   function strand(g, S, b, z, o, on = 1, t = 1) {
-    const c = RGB[z], gr = g.createLinearGradient(0, b[1], 0, b[7]); gr.addColorStop(0, `rgba(255,255,255,${0.75 * on})`); gr.addColorStop(0.45, `rgba(${c},${on})`); gr.addColorStop(1, `rgba(${c},${on})`);
+    const c = RGB[z], gr = g.createLinearGradient(0, b[1], 0, b[7]); gr.addColorStop(0, `rgba(${STEM},${0.75 * on})`); gr.addColorStop(0.45, `rgba(${c},${on})`); gr.addColorStop(1, `rgba(${c},${on})`);
     const p = new Path2D(); trace(p, b); g.strokeStyle = gr; g.lineWidth = o.w; g.lineCap = "round"; const L = S.h * 2.2; if (t < 1) g.setLineDash([L * ease(t), L * 2]); g.stroke(p); g.setLineDash([]);
     const a = Math.max(0, (t - 0.6) / 0.4); if (!a) return;
     const R = o.r * (0.4 + 0.6 * ease(a)), h = g.createRadialGradient(b[6], b[7], 0, b[6], b[7], R * 3); h.addColorStop(0, `rgba(${c},${0.3 * on * a})`); h.addColorStop(1, `rgba(${c},0)`); g.fillStyle = h; g.beginPath(); g.arc(b[6], b[7], R * 3, 0, 7); g.fill();
-    g.fillStyle = z === "out" ? `rgba(255,255,255,${on})` : `rgb(${c})`; g.globalAlpha = on; g.beginPath(); g.arc(b[6], b[7], R, 0, 7); g.fill(); g.globalAlpha = 1;
+    g.fillStyle = z === "out" ? `rgba(${STEM},${on})` : `rgb(${c})`; g.globalAlpha = on; g.beginPath(); g.arc(b[6], b[7], R, 0, 7); g.fill(); g.globalAlpha = 1;
   }
 
   const soft = (t) => t <= 0 ? 0 : t >= 1 ? 1 : t * t * t * (t * (6 * t - 15) + 10);
-  /* 회청색 바탕에 등고선이 천천히 모양을 바꿉니다. 화면 밖에 있거나 기기가 느리면 멈춥니다. 색은 A(위) B(가운데) E(아래) C(선) */
-  function contour(el, n) {
+  /* 맑은 하늘색 물결 여섯 겹. 위가 진하고 아래로 갈수록 하얘집니다. 화면 밖에 있거나 기기가 느리면 멈춥니다 */
+  function waves(el, n) {
     const c = document.createElement("canvas"); c.className = "tex"; c.setAttribute("aria-hidden", "true");
     const g = c.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" }); if (!g) return;
     const fs = `precision highp float; uniform vec2 R; uniform float T, D;
-const vec3 A = vec3(.302,.404,.522), B = vec3(.212,.302,.412), E = vec3(.137,.208,.286), C = vec3(.725,.796,.878);
-vec2 h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); float a = fract(p.x * p.y) * 6.2832 + T * .10; return vec2(cos(a), sin(a)); }
-float n(vec2 p){ vec2 i = floor(p), f = p - i, u = f*f*f*(f*(f*6.-15.)+10.);
-  return mix(mix(dot(h(i), f), dot(h(i+vec2(1,0)), f-vec2(1,0)), u.x), mix(dot(h(i+vec2(0,1)), f-vec2(0,1)), dot(h(i+vec2(1,1)), f-vec2(1,1)), u.x), u.y); }
-float hill(vec2 x){ vec2 p = mat2(.8,.6,-.6,.8) * x / Z; return (n(p + T*.02) + .38 * n(p * 1.9 + 7.3)) * 10. + 20.; }
 void main(){
-  vec2 x = gl_FragCoord.xy / D; float y = gl_FragCoord.y / R.y;
-  vec3 c = y > .55 ? mix(B, A, (y - .55) / .45) : mix(E, B, y / .55);
-  float e = hill(x), s = length(vec2(hill(x + vec2(1,0)), hill(x + vec2(0,1))) - e), g = .5 - abs(fract(e) - .5);
-  float big = step(mod(floor(e + .5), 5.), .5), l = 1. - smoothstep(mix(.45, .7, big), mix(1.2, 1.6, big), g / max(s, .012));
-  c = mix(c, C, l * smoothstep(.003, .014, s * D) * .62 * mix(.42, .85, big) * mix(.5, 1., smoothstep(.12, .6, y))); gl_FragColor = vec4(c, 1.); }`.replace("x / Z", innerWidth < 700 ? "x / 200." : "x / 330.");
+  vec2 x = gl_FragCoord.xy / D; float HH = R.y / D, W = R.x / D, z = 1. + max(0., W - 420.) / 900., q = clamp(HH / 620., .42, 1.2); vec3 c = vec3(1.);
+  for (int i = 0; i < 6; i++) { float k = float(i), H = HH * (.10 + k * .152), A = (26. + (5. - k) * 3.) * q;
+    float b = H + A * sin(x.x / z / (150. + k * 22.) + T * (.16 + .035 * k) * (mod(k, 2.) < .5 ? 1. : -1.) + k * 1.9) + A * .45 * sin(x.x / z / (71. + k * 9.) - T * .21 + k * 4.);
+    c = mix(c, mix(vec3(.78,.90,1.), vec3(.50,.76,.99), k / 5.), smoothstep(-.8, .8, x.y - b) * (.30 + .16 * exp(-max(x.y - b, 0.) / 55.))); }
+  gl_FragColor = vec4(c, 1.); }`;
     const make = (k, src) => { const o = g.createShader(k); g.shaderSource(o, src); g.compileShader(o); return o; }, pr = g.createProgram(); g.attachShader(pr, make(g.VERTEX_SHADER, "attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }")); g.attachShader(pr, make(g.FRAGMENT_SHADER, fs)); g.linkProgram(pr); if (!g.getProgramParameter(pr, g.LINK_STATUS)) return;
     g.useProgram(pr); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); const loc = g.getAttribLocation(pr, "a"); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
     const at = (x) => g.getUniformLocation(pr, x), uR = at("R"), uT = at("T"), uD = at("D"), d = Math.min(devicePixelRatio || 1, 2); let seen = true, slow = 0, count = 0, last = 0, time = 30 + n * 17, raf = 0;
@@ -67,7 +62,7 @@ void main(){
     const go = () => { last = 0; if (!calm && !raf && slow <= 14) raf = requestAnimationFrame(tick); };
     el.prepend(c); fit(); new ResizeObserver(fit).observe(el); new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen && go(); }).observe(el); document.addEventListener("visibilitychange", go); go();
   }
-  const heads = document.querySelectorAll(".hero, .post-head"); heads.forEach(contour);
+  const heads = document.querySelectorAll(".hero, .post-head"); heads.forEach(waves);
   const edge = () => document.body.classList.toggle("at-top", heads.length > 0 && scrollY < 24); edge(); addEventListener("scroll", edge, { passive: true });
 
   /* 글 안의 GIF는 한 번만 재생하고, 화면에서 완전히 벗어났다가 다시 보이면 처음부터 재생합니다. */
@@ -83,12 +78,12 @@ void main(){
   /* 가는 실: 길이가 비슷한 것끼리 묶고, 묶음마다 시차를 두어 흘러내리게 합니다 */
   function pour(S) { const r = rng(3), all = S.th.map((q) => ({ q, l: measure(q.b, 14)[14][2] })).sort((a, b) => a.l - b.l), out = [], C = 9, D = 7;
     for (let c = 0; c < C; c++) { const part = all.slice(Math.floor(all.length * c / C), Math.floor(all.length * (c + 1) / C)), L = part[part.length - 1].l + 2, g = Array.from({ length: D }, (_, i) => ({ L, wait: (i + r()) / D, by: {} })); part.forEach(({ q }) => { const e = g[Math.floor(r() * D)].by; e[q.z] = e[q.z] || { p: new Path2D(), d: new Path2D() }; trace(e[q.z].p, q.b); e[q.z].d.moveTo(q.b[6] + S.dot, q.b[7]); e[q.z].d.arc(q.b[6], q.b[7], S.dot, 0, 7); }); out.push(...g); } return out; }
-  function pouring(top, S, sets, ms, o, done) { let g = top; g.clearRect(0, 0, S.w, S.h); const ink = {}; for (const z in RGB) { const c = RGB[z], q = g.createLinearGradient(0, S.h * 0.02, 0, S.h); q.addColorStop(0, `rgba(236,236,241,${o.line * 1.2})`); q.addColorStop(0.55, `rgba(${c},${o.line})`); q.addColorStop(1, `rgba(${c},${o.line * 1.5})`); ink[z] = q; }
+  function pouring(top, S, sets, ms, o, done) { let g = top; g.clearRect(0, 0, S.w, S.h); const ink = {}; for (const z in RGB) { const c = RGB[z], q = g.createLinearGradient(0, S.h * 0.02, 0, S.h); q.addColorStop(0, `rgba(${STEM},${o.line * 1.2})`); q.addColorStop(0.55, `rgba(${c},${o.line})`); q.addColorStop(1, `rgba(${c},${o.line * 1.5})`); ink[z] = q; }
     g.lineWidth = o.lw; g.lineCap = "butt"; sets.forEach((q) => { const t = (ms - q.wait * 1900) / 2600; if (t <= 0 || q.done) return; q.done = t >= 1; g = q.done ? done : top; g.lineWidth = o.lw; g.lineCap = "butt"; const p = soft(t), a = soft((t - 0.78) / 0.22); for (const z in q.by) { g.setLineDash(p < 1 ? [q.L * p, q.L * 2] : []); g.globalAlpha = Math.min(1, t * 4); g.strokeStyle = ink[z]; g.stroke(q.by[z].p); g.globalAlpha = 1; if (a) { g.fillStyle = `rgba(${RGB[z]},${(z === "out" ? 0.5 : 0.75) * a})`; g.fill(q.by[z].d); } } g.setLineDash([]); }); }
   /* 밝은 선 하나가 내려와 점으로 맺힙니다 */
   function fall(k, S, m, o, t) { if (t <= 0) return; if (t >= 1) return strand(k, S, m.b, m.p.z, o); const q = m.len, p = soft(t / 0.84), d = p * q[q.length - 1][2], c = RGB[m.p.z], b = m.b; let i = 1; while (i < q.length - 1 && q[i][2] < d) i++; const u = (d - q[i - 1][2]) / (q[i][2] - q[i - 1][2]), x = q[i - 1][0] + (q[i][0] - q[i - 1][0]) * u, y = q[i - 1][1] + (q[i][1] - q[i - 1][1]) * u;
-    const G = k.createLinearGradient(0, b[1], 0, b[7]); G.addColorStop(0, "rgba(255,255,255,.75)"); G.addColorStop(0.45, `rgba(${c},1)`); G.addColorStop(1, `rgba(${c},1)`); k.strokeStyle = G; k.lineWidth = o.w; k.lineCap = k.lineJoin = "round"; k.globalAlpha = Math.min(1, t * 5); k.beginPath(); for (let j = 0; j < i; j++) k.lineTo(q[j][0], q[j][1]); k.lineTo(x, y); k.stroke();
-    const a = soft((t - 0.7) / 0.3), R = o.r * (0.34 + 0.66 * a), H = k.createRadialGradient(x, y, 0, x, y, R * 3.4); H.addColorStop(0, `rgba(${c},.34)`); H.addColorStop(1, `rgba(${c},0)`); k.fillStyle = H; k.beginPath(); k.arc(x, y, R * 3.4, 0, 7); k.fill(); k.fillStyle = m.p.z === "out" ? "#fff" : `rgb(${c})`; k.beginPath(); k.arc(x, y, R, 0, 7); k.fill(); k.globalAlpha = 1; }
+    const G = k.createLinearGradient(0, b[1], 0, b[7]); G.addColorStop(0, `rgba(${STEM},.75)`); G.addColorStop(0.45, `rgba(${c},1)`); G.addColorStop(1, `rgba(${c},1)`); k.strokeStyle = G; k.lineWidth = o.w; k.lineCap = k.lineJoin = "round"; k.globalAlpha = Math.min(1, t * 5); k.beginPath(); for (let j = 0; j < i; j++) k.lineTo(q[j][0], q[j][1]); k.lineTo(x, y); k.stroke();
+    const a = soft((t - 0.7) / 0.3), R = o.r * (0.34 + 0.66 * a), H = k.createRadialGradient(x, y, 0, x, y, R * 3.4); H.addColorStop(0, `rgba(${c},.34)`); H.addColorStop(1, `rgba(${c},0)`); k.fillStyle = H; k.beginPath(); k.arc(x, y, R * 3.4, 0, 7); k.fill(); k.fillStyle = m.p.z === "out" ? `rgb(${STEM})` : `rgb(${c})`; k.beginPath(); k.arc(x, y, R, 0, 7); k.fill(); k.globalAlpha = 1; }
 
   /* 올라온 글 모으기 */
   if (!isHome) return;
