@@ -1,36 +1,22 @@
 ---
-title: "연구와 생각"
-subtitle: "AI를 연구하며 쓴 글과, 보고 읽은 것들을 모읍니다."
-toc: false
+pagetitle: "AI 연구에 대한 생각 아카이브"
 listing:
-  - id: pinned
-    contents: pinned
-    type: default
-    sort: "date desc"
-    fields: [title, description]
-    sort-ui: false
-    filter-ui: false
-  - id: feed
-    contents:
-      - posts
-      - links.yml
-    type: default
-    sort: "date desc"
-    fields: [date, title, description, categories]
-    categories: true
-    sort-ui: false
-    filter-ui: false
-    page-size: 20
+  id: archive
+  template: _design/home.ejs
+  contents:
+    - pinned
+    - posts
+    - links.yml
+  sort: "date desc"
+  page-size: 10000
 ---
 
-::: {.pinned-box}
-[고정된 글]{.pinned-label}
+```{=html}
+<header class="hero home-hero">
+<div class="hero-in"><h1>AI 연구에 대한<br><span class="hl">생각 아카이브</span></h1></div>
+<div class="rollout" data-size="auto"></div>
+</header>
+```
 
-::: {#pinned}
-:::
-:::
-
-## 최근 올린 것
-
-::: {#feed}
+::: {#archive}
 :::

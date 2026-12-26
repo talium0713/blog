@@ -7,14 +7,17 @@ project:
     - "posts/**/*.qmd"
 
 lang: ko
+date-format: "YYYY. M. D."
 
 website:
   title: "Taehyun Cho"
   site-url: https://talium0713.github.io/blog
-  description: "AI를 연구하며 쓴 글과, 보고 읽은 것들"
+  description: "AI 연구에 대한 생각 아카이브"
   open-graph: true
   twitter-card: true
   navbar:
+    search: false
+    collapse: false
     right:
       - text: "전체"
         href: index.qmd
@@ -24,12 +27,18 @@ website:
 format:
   html:
     theme: [cosmo, theme.scss]
-    grid:
-      body-width: 720px
+    page-layout: custom
     html-math-method: katex
-    toc: true
-    toc-title: "목차"
+    toc: false
     link-external-newwindow: true
+    template-partials:
+      - _design/title-block.html
+    include-in-header:
+      - text: |
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap">
+    include-after-body:
+      - _design/rollout.html
 
 crossref:
   eq-prefix: "식"
