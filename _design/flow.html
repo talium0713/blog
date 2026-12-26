@@ -41,6 +41,14 @@
     g.fillStyle = z === "out" ? `rgba(255,255,255,${on})` : `rgb(${c})`; g.globalAlpha = on; g.beginPath(); g.arc(b[6], b[7], R, 0, 7); g.fill(); g.globalAlpha = 1;
   }
 
+  /* 글 안의 GIF는 한 번만 재생하고, 화면에서 완전히 벗어났다가 다시 보이면 처음부터 재생합니다. */
+  const once = (buf) => { const b = new Uint8Array(buf), tag = [0x21, 0xff, 0x0b, 78, 69, 84, 83, 67, 65, 80, 69]; // 반복 재생 표시(NETSCAPE)를 뺍니다
+    for (let i = 13; i < Math.min(b.length - 19, 4096); i++) if (tag.every((v, k) => b[i + k] === v)) return new Blob([b.subarray(0, i), b.subarray(i + 19)], { type: "image/gif" }); return new Blob([b], { type: "image/gif" }); };
+  if (!isHome && !calm) document.querySelectorAll('#quarto-content img[src$=".gif"]').forEach(async (img) => {
+    try { const blob = once(await (await fetch(img.src)).arrayBuffer()); if (!img.complete) await img.decode().catch(() => {}); img.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+      let ready = true, url = ""; new IntersectionObserver(([e]) => { if (!e.isIntersecting) { ready = true; return; } if (!ready || e.intersectionRatio < 0.35) return; ready = false; const old = url; img.src = url = URL.createObjectURL(blob); old && URL.revokeObjectURL(old); }, { threshold: [0, 0.35] }).observe(img);
+    } catch (e) {} });
+
   /* 올라온 글 모으기 */
   if (!isHome) return;
   const posts = [...document.querySelectorAll(".items .item")].map((li) => { const a = li.querySelector("a.row");
