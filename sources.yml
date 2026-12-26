@@ -1,6 +1,6 @@
 # 글 없이 기록만 해두고 싶은 논문, 유튜브, 책, 포스트를 적는 곳입니다.
 # 글 안에서 링크한 자료는 자동으로 모이므로 여기에 적지 않아도 됩니다.
-# kind 는 논문, 유튜브, 책, 포스트 중 하나입니다. 아래처럼 적되 줄 앞의 # 은 뺍니다.
+# kind 는 논문, 강의, 유튜브, 책, 포스트 중 하나입니다. 아래처럼 적되 줄 앞의 # 은 뺍니다.
 #
 # - title: "논문 제목"
 #   path: https://arxiv.org/abs/0000.00000
@@ -20,4 +20,19 @@
 - title: "희야기 | HeeChan"
   path: https://www.youtube.com/@heesstory
   kind: 유튜브
+  date: 2026-12-25
+
+- title: "미주일기"
+  path: https://www.youtube.com/@mijudiary
+  kind: 유튜브
+  date: 2026-12-25
+
+- title: "Distributional Reinforcement Learning (Bellemare, Dabney & Rowland)"
+  path: https://www.distributional-rl.org
+  kind: 책
+  date: 2026-12-25
+
+- title: "Post-Training Course by Nathan Lambert (RLHF Book)"
+  path: https://rlhfbook.com/course
+  kind: 강의
   date: 2026-12-25

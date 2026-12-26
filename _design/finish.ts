@@ -1,5 +1,5 @@
 // 사이트를 만든 뒤 마무리합니다.
-// 0. 글 안에서 링크한 자료와 sources.yml 의 자료를 논문, 유튜브, 책, 포스트로 나눠 첫 화면에 모읍니다.
+// 0. 글 안에서 링크한 자료와 sources.yml 의 자료를 논문, 강의, 유튜브, 책, 포스트로 나눠 첫 화면에 모읍니다.
 // 1. 글 안의 첫 이미지나 GIF를 첫 화면 목록에 넣습니다. 없으면 아무 그림도 넣지 않습니다.
 // 2. 영어 첫 화면에서는 en.qmd 가 있는 글을 영어 제목과 주소로 바꾸고, 없는 글에는 "In Korean" 을 붙입니다.
 // 3. 영어판이 있는 페이지 위쪽에 KO / EN 버튼을 넣습니다.
@@ -41,6 +41,7 @@ home("en/index.html", true);
 /* 자료 모으기 */
 const KINDS: [string, string, string, RegExp | null][] = [
   ["논문", "Paper", "paper", /^(www\.)?(arxiv\.org|openreview\.net|doi\.org|dl\.acm\.org|jmlr\.org|proceedings\.mlr\.press|(proceedings|papers)\.(neurips|nips)\.cc|aclanthology\.org)$/],
+  ["강의", "Course", "course", null],
   ["유튜브", "YouTube", "youtube", /^((www|m)\.)?(youtube\.com|youtu\.be)$/],
   ["책", "Book", "book", null],
   ["포스트", "Article", "post", null],
@@ -57,7 +58,7 @@ function sources(page: string, en: boolean) {
   const add = (s: Omit<Source, "from">, from?: Source["from"][0]) => { const k = same(s.url), old = found.get(k) ?? { ...s, from: [] };
     if (s.date > old.date) old.date = s.date; if (s.named && !old.named) { old.title = s.title; old.named = true; } if (from && !old.from.some((f) => f.href === from.href)) old.from.push(from); found.set(k, old); };
   for (const s of (parse(Deno.readTextFileSync("sources.yml")) ?? []) as Record<string, unknown>[]) {
-    if (!KINDS.some((k) => k[0] === s.kind)) throw new Error(`sources.yml: kind 는 논문, 유튜브, 책, 포스트 중 하나여야 합니다 (${s.title})`);
+    if (!KINDS.some((k) => k[0] === s.kind)) throw new Error(`sources.yml: kind 는 논문, 강의, 유튜브, 책, 포스트 중 하나여야 합니다 (${s.title})`);
     add({ url: esc(String(s.path)), kind: String(s.kind), title: esc(String(s.title)), named: true, date: s.date instanceof Date ? s.date.toISOString().slice(0, 10) : String(s.date) });
   }
   for (const d of Deno.readDirSync(`${site}/posts`)) {
