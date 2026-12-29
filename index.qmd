@@ -1,20 +1,25 @@
 ---
-pagetitle: "불완전한 생각 복기"
+pagetitle: "Revisiting Incomplete Thoughts"
+description: "Taehyun Cho's blog on AI, math and philosophy"
+lang: en
 listing:
-  id: archive
+  id: archive-en
   template: _design/home.ejs
+  template-params:
+    lang: en
   contents:
     - posts/*/index.qmd
   sort: "date desc"
+  date-format: "MMM D, YYYY"
   page-size: 10000
 ---
 
 ```{=html}
 <header class="hero">
-<h1>불완전한<br>생각 복기</h1>
+<h1>Revisiting<br>Incomplete Thoughts</h1>
 <div class="flow" data-flow="home"></div>
 </header>
 ```
 
-::: {#archive}
+::: {#archive-en}
 :::

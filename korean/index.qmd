@@ -1,0 +1,21 @@
+---
+pagetitle: "불완전한 생각 복기"
+description: "조태현의 AI, 수학, 철학 블로그"
+listing:
+  id: archive
+  template: ../_design/home.ejs
+  contents:
+    - ../posts/*/index.qmd
+  sort: "date desc"
+  page-size: 10000
+---
+
+```{=html}
+<header class="hero">
+<h1>불완전한<br>생각 복기</h1>
+<div class="flow" data-flow="home"></div>
+</header>
+```
+
+::: {#archive}
+:::
