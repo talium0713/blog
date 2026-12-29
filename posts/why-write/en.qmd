@@ -9,12 +9,16 @@ toc: false
 
 ![](scatter.jpg){fig-alt="Fragments of thought drift from a seated figure in the dark and settle into lines on bright paper"}
 
-I tend to think about all sorts of things, and I like talking about them with people. During my PhD, though, I didn't have much time, and writing these thoughts down felt like a bit of a burden.
+Working on AI, I often end up thinking about philosophy. To my surprise, a lot of people enjoy talking about it too, so I have had plenty of chances for these conversations. (The one catch is that they usually take a few drinks to get going.) During my undergraduate and graduate years, a philosophy group called Sunday Salon, which met at a café near Gangnam Station from August 2018, was where I could satisfy that thirst. We didn't take a set topic and study it through the words of some philosopher. Each of us simply said what we thought, however naive, and that freedom was the appeal.
 
-Now I am in Toronto as a postdoc. I have more time to reflect and sort things out than I did in Korea, and the people I've met here seem to enjoy these conversations too, so I feel a little more confident about giving it a try. Toronto is also quieter than Korea, and I thought it would be nice to pick up a hobby.
+I am quite lazy about writing, though, so I had been putting off keeping any record of this for years. Lately I have wanted to go back over my old thoughts more and more often, and that is how these posts began.
 
-These days AI makes it easy to get a lot of things done, and sometimes I feel that my own thoughts are left scattered in pieces. So I want to write them down and work through them a little more deeply. I also notice that some of what I think now is different from what I thought before my PhD. If I write things down, it should be fun to compare them later.
+I finished my PhD at [Seoul National University](https://ece.snu.ac.kr/) in February 2026 and came to the [Vector Institute](https://vectorinstitute.ai/) in Toronto as a postdoc through the Sejong Science Fellowship. Maybe it is because [Geoffrey Hinton](https://www.cs.toronto.edu/~hinton/) is one of its co-founders, but a scholarly attitude seems to run deep in the people here. My PI, [Tim G. J. Rudner](https://timrudner.com/), suggested we talk about the existential risk of AI the very first time we met. (It was very much to my taste, but I was a little sad that my English could only take me so far.)
 
-I also want to try making a picture or GIF for each post. Turning a thought into a picture makes me think in a different way than writing does.
+I have more time to reflect and sort things out on my own than I did in Korea, and philosophical discussions with other researchers come up naturally, so the urge to write only grew. Toronto is also a bit dull compared to Korea, and I thought this could make a decent hobby.
 
-I'm not sure how long I can keep this up once I go back to Korea. Still, I spent a long time in graduate school, so I think I have a fair number of stories to tell. Writing may lead to other interesting thoughts, and if it helps other researchers, even better. For now, I want this to be a place to reflect and get to know myself.
+These days I use AI so often that the words I come up with myself have started to feel limited, and I would like to break out of that. And since AI makes so many things easy to solve, my own thoughts seem to be lying around in pieces, so I want to write them down and work through them a little more deeply. Sometimes I notice that what I think now is different from what I thought before my PhD. It should be fun to write things down and compare them later.
+
+One fun thing that progress in AI has made possible is that I now have many more ways to visualize abstract thoughts. Making a picture or GIF to go with each post looks fun too. Turning a thought into a picture makes me wrestle with different questions than writing does.
+
+I don't know how long I can keep this up once I go back to Korea. Still, my years in graduate school were long enough that I should have some stories worth telling. Writing may lead to other fun thoughts, and it would be even better if other researchers found them mildly interesting. For now, I plan to use this as a space to get to know myself and reflect.
