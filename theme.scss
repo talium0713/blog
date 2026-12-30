@@ -107,3 +107,6 @@ figure img, video { max-width: 100%; height: auto; border-radius: 18px; } figcap
 }
 @media (prefers-reduced-motion: reduce) { .feature, .tip { transition: none; } }
 #quarto-content:not(:has(.home)) > p > img { display: block; width: 100%; border-radius: 18px; box-shadow: 0 0 0 1px rgba(20,34,54,.09); }
+
+/* 글 안에서 이야기가 크게 바뀌는 자리의 넓은 간격 */
+.gap { height: 1.75rem; }
